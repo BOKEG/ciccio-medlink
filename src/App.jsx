@@ -57,6 +57,7 @@ function App() {
  ]; 
  
   const [menuOpen, setMenuOpen] = useState(false);
+  const [appModalOpen, setAppModalOpen] = useState(false);
   const [searchTerm, setSearchTerm] = useState("");
   const [selectedCategory, setSelectedCategory] = useState("All");
   const [cart, setCart] = useState([]);
@@ -142,51 +143,123 @@ function App() {
   return (
     <div className="website">
 
-      {/* HEADER */}
-      <header className="site-header">
-        <div className="header-container">
+      
+{/* HEADER */}
+<header className="site-header">
+  <div className="header-container">
 
-          <a href="#home" className="brand" onClick={closeMenu}>
-            <img
-              src="/logo.jpeg"
-              alt="CICCIO MEDLINK - Serving You With Dignity, Compassion & Skill"
-              className="brand-logo"
-            />
-          </a>
+    <a href="#home" className="brand" onClick={closeMenu}>
+      <img
+        src="/logo.jpeg"
+        alt="CICCIO MEDLINK - Serving You With Dignity, Compassion & Skill"
+        className="brand-logo"
+      />
+    </a>
 
-          <button
-            className="mobile-menu-button"
-            onClick={() => setMenuOpen(!menuOpen)}
-            aria-label={menuOpen ? "Close navigation menu" : "Open navigation menu"}
-            aria-expanded={menuOpen}
-          >
-            {menuOpen ? "✕" : "☰"}
-          </button>
+    <button
+      className="mobile-menu-button"
+      onClick={() => setMenuOpen(!menuOpen)}
+      aria-label={menuOpen ? "Close navigation menu" : "Open navigation menu"}
+      aria-expanded={menuOpen}
+    >
+      {menuOpen ? "✕" : "☰"}
+    </button>
 
-          <nav className={`main-navigation ${menuOpen ? "navigation-open" : ""}`}>
-            {navigation.map((item) => (
-              <a
-                key={item.label}
-                href={item.href}
-                onClick={closeMenu}
-              >
-                {item.label}
-              </a>
-            ))}
-          </nav>
+    <nav className={`main-navigation ${menuOpen ? "navigation-open" : ""}`}>
+      {navigation.map((item) => (
+        <a
+          key={item.label}
+          href={item.href}
+          onClick={closeMenu}
+        >
+          {item.label}
+        </a>
+      ))}
+    </nav>
 
-          <div className="header-actions">
-            <a href="#cart" className="cart-link" aria-label="Shopping cart">
-              🛒
-            </a>
+    <div className="header-actions">
 
-            <a href="#booking" className="header-book-button">
-              Book a House Call
-            </a>
-          </div>
+      {/* APP COMING SOON ICON */}
+      <button
+        className="app-icon-button"
+        onClick={() => setAppModalOpen(true)}
+        aria-label="CICCIO MEDLINK mobile app coming soon"
+        title="CICCIO MEDLINK App - Coming Soon"
+      >
+        📱
+      </button>
 
-        </div>
-      </header>
+      <a href="#cart" className="cart-link" aria-label="Shopping cart">
+        🛒
+      </a>
+
+      <a href="#booking" className="header-book-button">
+        Book a House Call
+      </a>
+
+    </div>
+  </div>
+</header>
+
+{/* APP COMING SOON POPUP */}
+{appModalOpen && (
+  <div
+    className="app-modal-overlay"
+    onClick={() => setAppModalOpen(false)}
+  >
+    <div
+      className="app-modal"
+      role="dialog"
+      aria-modal="true"
+      aria-labelledby="app-modal-title"
+      onClick={(e) => e.stopPropagation()}
+    >
+      <button
+        className="app-modal-close"
+        onClick={() => setAppModalOpen(false)}
+        aria-label="Close popup"
+      >
+        ×
+      </button>
+
+      <div className="app-modal-icon">
+        📱
+      </div>
+
+      <p className="app-modal-label">COMING SOON</p>
+
+      <h2 id="app-modal-title">
+        CICCIO MEDLINK APP
+      </h2>
+
+      <p>
+        Healthcare is getting closer to you!
+        Our mobile application is coming soon.
+      </p>
+
+      <p className="app-modal-description">
+        Connect with healthcare services and experience
+        a more convenient way to access care.
+      </p>
+
+      <div className="app-store-buttons">
+        <span>Google Play – Coming Soon</span>
+        <span>App Store – Coming Soon</span>
+      </div>
+
+      <p className="app-modal-footer">
+        Serving You With Dignity, Compassion & Skill.
+      </p>
+
+      <button
+        className="app-modal-done"
+        onClick={() => setAppModalOpen(false)}
+      >
+        Close
+      </button>
+    </div>
+  </div>
+)}
 
       {/* ANNOUNCEMENT BANNER */}
       <section className="announcement">
@@ -271,7 +344,7 @@ function App() {
             <div className="hero-image-area">
               <div className="hero-image-frame">
                 <img
-                  src="https://images.unsplash.com/photo-1559839734-2b71ea197ec2?auto=format&fit=crop&w=1000&q=85"
+                 src="/doctor-home.jpeg"
                   alt="Healthcare professional providing compassionate care"
                   className="hero-image"
                 />
@@ -528,8 +601,8 @@ function App() {
   <div className="services-grid">
     <div className="service-card">
       <img
-        src="https://images.unsplash.com/photo-1559839734-2b71ea197ec2?auto=format&fit=crop&w=900&q=85"
-        alt="Doctor providing healthcare consultation"
+        src="/doctor-home.jpeg"
+        alt="African doctor providing healthcare consultation at home"
       />
       <div className="service-info">
         <span className="service-tag">HOME CONSULTATIONS</span>
@@ -546,7 +619,7 @@ function App() {
 
     <div className="service-card">
       <img
-        src="https://images.unsplash.com/photo-1584515933487-779824d29309?auto=format&fit=crop&w=900&q=85"
+        src="/african-nurse.jpeg"
         alt="Professional nurse providing patient care"
       />
       <div className="service-info">
@@ -564,7 +637,7 @@ function App() {
 
     <div className="service-card">
       <img
-        src="https://images.unsplash.com/photo-1544005313-94ddf0286df2?auto=format&fit=crop&w=900&q=85"
+        src="/home-care.jpeg"
         alt="Caregiver supporting an elderly person"
       />
       <div className="service-info">
@@ -600,7 +673,7 @@ function App() {
 
     <div className="service-card">
       <img
-        src="https://images.unsplash.com/photo-1584982751601-97dcc096659c?auto=format&fit=crop&w=900&q=85"
+        src="/wound-care.jpeg"
         alt="Nurse preparing wound dressing supplies"
       />
       <div className="service-info">
@@ -618,7 +691,7 @@ function App() {
 
     <div className="service-card">
       <img
-        src="https://images.unsplash.com/photo-1612531386530-97286d97c2d2?auto=format&fit=crop&w=900&q=85"
+        src="/assesment-care.jpeg"
         alt="Healthcare professional checking patient vital signs"
       />
       <div className="service-info">
@@ -678,7 +751,7 @@ function App() {
 
     <div className="care-intro-image">
       <img
-    src="https://www.raegracehomehealth.com/assets/post-discharge-Bn8hAZ2J.jpg"
+    src="/african-nurse.jpeg"
     alt="Caregiver providing compassionate support to an elderly person at home"
       />
     </div>
